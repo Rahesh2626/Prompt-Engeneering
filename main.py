@@ -1,0 +1,30 @@
+from google import genai
+import config
+client = genai.Client(api_key = config.GEMINI_API_KEY)
+def generate_response(prompt):
+    response = client.models.generate_content(model = "gemini-2.0-flash", contents = prompt)
+    return response.text
+def silly_prompt():
+    print("Welcome to AI Prompt Engeneering Tutorial")
+    print("In this Activity We will learn about clearity and specificity")
+    print("Lets start by crafting vague prompt")
+    vague_prompt = input("Please Enter a vague Prompt")
+    print("Your vague prompt", vague_prompt)
+    vague_response = generate_response(vague_prompt)
+    print("AI response to the vague prompt")
+    print(vague_response)
+    specific_prompt = input("Now make the prompt more specific")
+    print("Your specific prompt", specific_prompt)
+    specific_response = generate_response(specific_prompt)
+    print("ai response to the specific prompt")
+    print(specific_response)
+    contexual_prompt = input("Now make the prompt more contexual")
+    print("Your contexual prompt", contexual_prompt)
+    contexual_response = generate_response(contexual_prompt)
+    print("ai response to the contexual prompt")
+    print(contexual_response)
+    print("Reflection")
+    print("1. How did the AI response changed ?")
+    print("2. How did AI response improved ?")
+    print("3. Which prompt produced mosr relevant response ?")
+silly_prompt()
